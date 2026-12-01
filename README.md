@@ -1,11 +1,84 @@
+
+<div align="center">
+
+<img src="assets/images/app_icon.png" width="120" alt="Device Connect Logo">
+
 # Device Connect
+
+Flutter-based Android Camera & Bluetooth Utility
+
+![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?style=flat-square&logo=flutter)
+![Dart](https://img.shields.io/badge/Dart-3.14.0-0175C2?style=flat-square&logo=dart)
+![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android)
+![Release](https://img.shields.io/badge/Release-v0.2.0-blue?style=flat-square)
+![Testing](https://img.shields.io/badge/Testing-15%2F15%20PASS-success?style=flat-square)
+
+Praktikum Pemrograman Basis Mobile — Pertemuan 13
+
+Informatika 2023  
+Universitas Katolik Musi Charitas
+
+[Download APK](https://github.com/frytn13/device-connect-inf23/releases/download/v0.2.0/Device-Connect-INF23-v0.2.0-R3.apk)
+•
+[Release Notes](https://github.com/frytn13/device-connect-inf23/releases/tag/v0.2.0)
+•
+[Documentation](docs/screenshots/)
+
+</div>
+
+---
+
+## Tentang Aplikasi
 
 Device Connect merupakan aplikasi Android berbasis Flutter
 yang dikembangkan untuk Praktikum Pemrograman Basis Mobile
-Pertemuan 13, Informatika 2023.
+Pertemuan 13.
 
-Aplikasi menyediakan akses langsung terhadap fitur kamera
-dan Bluetooth melalui antarmuka yang terintegrasi.
+Aplikasi menyediakan akses terhadap fitur kamera dan Bluetooth
+melalui antarmuka internal tanpa harus membuka aplikasi kamera
+bawaan atau pengaturan Bluetooth untuk operasi yang didukung.
+
+Device Connect menggunakan Material 3 Expressive dan Android
+Monet Dynamic Color untuk menyesuaikan tampilan dengan tema
+perangkat pengguna.
+
+## Application Screenshots
+
+<div align="center">
+
+<table>
+  <tr>
+    <th>Home Screen</th>
+    <th>Camera</th>
+    <th>Bluetooth</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/02-Home-Screen-System-Mode.png"
+           width="230"
+           alt="Device Connect Home Screen">
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/05-Camera-Photo-Mode.png"
+           width="230"
+           alt="Device Connect Camera">
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/15-Bluetooth-Connected.png"
+           width="230"
+           alt="Device Connect Bluetooth">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Material 3 Expressive</td>
+    <td align="center">Internal Camera</td>
+    <td align="center">Bluetooth Connection</td>
+  </tr>
+</table>
+
+[View All Documentation Screenshots](docs/screenshots/)
+
+</div>
 
 ## Fitur Utama
 
@@ -74,6 +147,8 @@ dan Bluetooth melalui antarmuka yang terintegrasi.
     ├── android/
     ├── assets/
     │   └── images/
+    ├── docs/
+    │   └── screenshots/
     ├── lib/
     │   ├── models/
     │   ├── screens/
@@ -81,6 +156,7 @@ dan Bluetooth melalui antarmuka yang terintegrasi.
     │   ├── theme/
     │   ├── widgets/
     │   └── main.dart
+    ├── .gitignore
     ├── analysis_options.yaml
     ├── pubspec.yaml
     ├── pubspec.lock
@@ -88,12 +164,15 @@ dan Bluetooth melalui antarmuka yang terintegrasi.
 
 ## Instalasi APK
 
-1. Buka bagian Releases pada repository GitHub.
-2. Unduh Device-Connect-INF23-v0.2.0-R3.apk.
-3. Buka file APK pada perangkat Android.
-4. Izinkan instalasi dari sumber tersebut jika diperlukan.
-5. Instal dan jalankan Device Connect.
-6. Berikan permission kamera, mikrofon, dan perangkat
+Unduh APK melalui GitHub Releases.
+
+[![Download APK](https://img.shields.io/badge/Download-APK%20v0.2.0-2EA44F?style=for-the-badge&logo=android&logoColor=white)](https://github.com/frytn13/device-connect-inf23/releases/download/v0.2.0/Device-Connect-INF23-v0.2.0-R3.apk)
+
+1. Unduh Device-Connect-INF23-v0.2.0-R3.apk.
+2. Buka file APK pada perangkat Android.
+3. Izinkan instalasi dari sumber tersebut jika diperlukan.
+4. Instal dan jalankan Device Connect.
+5. Berikan permission kamera, mikrofon, dan perangkat
    sekitar sesuai fitur yang digunakan.
 
 ## Menjalankan Project
@@ -101,10 +180,31 @@ dan Bluetooth melalui antarmuka yang terintegrasi.
 Pastikan Flutter SDK, Android SDK, dan JDK 21
 tersedia pada lingkungan pengembangan.
 
-    flutter pub get
-    flutter analyze
-    flutter devices
-    flutter run
+Clone repository:
+
+```bash
+git clone https://github.com/frytn13/device-connect-inf23.git
+cd device-connect-inf23
+```
+
+Instal dependensi:
+
+```bash
+flutter pub get
+```
+
+Jalankan pemeriksaan source code:
+
+```bash
+flutter analyze
+```
+
+Hubungkan perangkat Android dan jalankan aplikasi:
+
+```bash
+flutter devices
+flutter run
+```
 
 ## Build APK Release
 
@@ -112,7 +212,9 @@ Gunakan JDK 21 sebagai Gradle Runtime.
 
 Contoh pada CachyOS atau Arch Linux:
 
-    env GRADLE_OPTS="-Dorg.gradle.java.home=/usr/lib/jvm/java-21-openjdk" flutter build apk --release
+```bash
+env GRADLE_OPTS="-Dorg.gradle.java.home=/usr/lib/jvm/java-21-openjdk" flutter build apk --release
+```
 
 Sesuaikan lokasi JDK 21 apabila menggunakan sistem operasi
 atau direktori instalasi yang berbeda.
@@ -123,27 +225,79 @@ Hasil build tersedia pada:
 
 ## Hasil Pengujian
 
-Release Acceptance Test dilakukan menggunakan Motorola
-Moto G86 Power 5G dengan Android 16 (API 36).
+Release Acceptance Test dilakukan menggunakan perangkat:
 
-| Pengujian | Hasil |
+| Parameter | Spesifikasi |
 | --- | --- |
-| Identitas dan antarmuka | 5/5 PASS |
-| Kamera internal | 3/3 PASS |
-| Bluetooth internal | 6/6 PASS |
-| Stabilitas | 1/1 PASS |
-| Total | 15/15 PASS |
+| Perangkat | Motorola Moto G86 Power 5G |
+| Sistem Operasi | Android 16 |
+| Android API | 36 |
+| Build Mode | Release |
+
+### Release Acceptance Test
+
+| No. | Pengujian | Hasil |
+| --- | --- | --- |
+| R01 | Membuka aplikasi melalui launcher | PASS |
+| R02 | Launcher icon dan logo UKMC | PASS |
+| R03 | Material 3 Expressive dan Android Monet | PASS |
+| R04 | System, Light, dan Dark Mode | PASS |
+| R05 | Navigasi dan copyright | PASS |
+| R06 | Live preview dan pergantian kamera | PASS |
+| R07 | Pengambilan dan penyimpanan foto | PASS |
+| R08 | Perekaman video beserta audio | PASS |
+| R09 | Mengaktifkan Bluetooth langsung | PASS |
+| R10 | Menonaktifkan Bluetooth langsung | PASS |
+| R11 | Pemindaian perangkat Bluetooth | PASS |
+| R12 | Menghubungkan perangkat kompatibel | PASS |
+| R13 | Memutus koneksi perangkat | PASS |
+| R14 | Sinkronisasi status Bluetooth | PASS |
+| R15 | Stabilitas aplikasi | PASS |
+
+**Total: 15/15 PASS**
+
+## Dokumentasi Pengujian
+
+Seluruh bukti screenshot pengujian tersedia dalam folder
+[docs/screenshots](docs/screenshots/).
+
+| No. | Dokumentasi | Bukti |
+| --- | --- | --- |
+| 01 | Launcher Icon | [View](docs/screenshots/01-Launcher-Icon.png) |
+| 02 | Home Screen - System Mode | [View](docs/screenshots/02-Home-Screen-System-Mode.png) |
+| 03 | Home Screen - Light Mode | [View](docs/screenshots/03-Home-Screen-Light-Mode.png) |
+| 04 | Home Screen - Dark Mode | [View](docs/screenshots/04-Home-Screen-Dark-Mode.png) |
+| 05 | Camera - Photo Mode | [View](docs/screenshots/05-Camera-Photo-Mode.png) |
+| 06 | Camera - Front Camera | [View](docs/screenshots/06-Camera-Front-Camera.png) |
+| 07 | Camera - Square Mode | [View](docs/screenshots/07-Camera-Square-Mode.png) |
+| 08 | Camera - Video Mode | [View](docs/screenshots/08-Camera-Video-Mode.png) |
+| 09 | Camera - Recording | [View](docs/screenshots/09-Camera-Recording.png) |
+| 10 | Camera - Gallery | [View](docs/screenshots/10-Camera-Gallery.png) |
+| 11 | Bluetooth - OFF | [View](docs/screenshots/11-Bluetooth-OFF.png) |
+| 12 | Bluetooth - ON | [View](docs/screenshots/12-Bluetooth-ON.png) |
+| 13 | Bluetooth - Device Discovery | [View](docs/screenshots/13-Bluetooth-Device-Discovery.png) |
+| 14 | Bluetooth - Paired Device | [View](docs/screenshots/14-Bluetooth-Paired-Device.png) |
+| 15 | Bluetooth - Connected | [View](docs/screenshots/15-Bluetooth-Connected.png) |
+| 16 | Bluetooth - Disconnected | [View](docs/screenshots/16-Bluetooth-Disconnected.png) |
+| 17 | GitHub Repository | [View](docs/screenshots/17-GitHub-Repository.png) |
+| 18 | GitHub README | [View](docs/screenshots/18-GitHub-README.png) |
+| 19 | GitHub Release | [View](docs/screenshots/19-GitHub-Release.png) |
 
 ## Informasi Release
 
-- Version Name: 0.2.0
-- Version Code: 2
-- Revision: 3
-- Application ID: com.inf23.device_connect
-- APK Size: 52.5 MB
-- Build Mode: Release
+| Parameter | Value |
+| --- | --- |
+| Version Name | 0.2.0 |
+| Version Code | 2 |
+| Revision | 3 |
+| Application ID | com.inf23.device_connect |
+| APK Size | 52.5 MB |
+| Build Mode | Release |
+| Debuggable | False |
+| Acceptance Test | 15/15 PASS |
+| APK Integrity | SHA-256 Verified |
 
-SHA-256:
+### SHA-256 Checksum
 
     f38ef4c1b2dfd5e7e196f86ecf8095094a7a063bcd442a76329f1a5bb1a8d262
 
@@ -164,8 +318,18 @@ Android memiliki batasan akses melalui API publik.
 APK release menggunakan debug signing key dan ditujukan
 untuk distribusi praktikum, bukan publikasi Google Play.
 
-## Copyright
+---
+
+<div align="center">
+
+<img src="assets/images/ukmc_logo.png"
+     width="70"
+     alt="Universitas Katolik Musi Charitas">
+
+**Universitas Katolik Musi Charitas**
+
+Informatika 2023
 
 © 2026-INF23
 
-Universitas Katolik Musi Charitas.
+</div>
