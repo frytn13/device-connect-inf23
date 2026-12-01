@@ -1,0 +1,30 @@
+# Gradle cache
+/.gradle/
+/.kotlin/
+/build/
+/app/build/
+
+# Android generated files
+/captures/
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Local Android configuration
+/local.properties
+
+# Signing credentials
+key.properties
+**/*.keystore
+**/*.jks
+**/*.p12
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Gradle Wrapper must be tracked
+!/gradlew
+!/gradlew.bat
+!/gradle/wrapper/gradle-wrapper.jar
+!/gradle/wrapper/gradle-wrapper.properties
